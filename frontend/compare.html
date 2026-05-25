@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xSoccer — Compare</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="/">
+    <span class="brand-icon">⚡</span>
+    <span class="brand-text">xSoccer</span>
+  </a>
+  <div class="nav-links">
+    <a href="/"           class="nav-link">Explore</a>
+    <a href="/compare"    class="nav-link active">Compare</a>
+    <a href="/analytics"  class="nav-link">Analytics</a>
+    <a href="/add-player" class="nav-link">Add Player</a>
+  </div>
+</nav>
+
+<div class="compare-container">
+  <div class="compare-header">
+    <h2 class="section-title">Head-to-Head Comparison</h2>
+    <p class="compare-subtitle">Select two players of the same position to compare their stats</p>
+  </div>
+
+  <div class="compare-selectors">
+    <div class="compare-selector-group">
+      <label class="compare-label">Player A</label>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="compare-search-a" class="search-input" placeholder="Search player…" autocomplete="off" />
+        <div id="compare-dropdown-a" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+    <div class="compare-vs">VS</div>
+    <div class="compare-selector-group">
+      <label class="compare-label">Player B</label>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="compare-search-b" class="search-input" placeholder="Search player…" autocomplete="off" />
+        <div id="compare-dropdown-b" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-selectors hidden" id="compare-seasons" style="padding-top:16px;border-top:1px solid var(--border,#2a2a2a)">
+    <div class="compare-selector-group">
+      <label class="compare-label">Season (Player A)</label>
+      <select id="compare-season-a" class="filter-select">
+        <option value="">Current Season</option>
+      </select>
+    </div>
+    <div class="compare-vs" style="visibility:hidden">·</div>
+    <div class="compare-selector-group">
+      <label class="compare-label">Season (Player B)</label>
+      <select id="compare-season-b" class="filter-select">
+        <option value="">Current Season</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="compare-result" class="compare-result hidden"></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/search.js"></script>
+<script src="js/compare.js"></script>
+<script>initCompare();</script>
+</body>
+</html>

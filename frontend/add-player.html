@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xSoccer — Add Player</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="/">
+    <span class="brand-icon">⚡</span>
+    <span class="brand-text">xSoccer</span>
+  </a>
+  <div class="nav-links">
+    <a href="/"           class="nav-link">Explore</a>
+    <a href="/compare"    class="nav-link">Compare</a>
+    <a href="/analytics"  class="nav-link">Analytics</a>
+    <a href="/add-player" class="nav-link active">Add Player</a>
+  </div>
+</nav>
+
+<div class="profile-container" style="max-width:780px">
+
+  <div style="margin-bottom:32px">
+    <p class="hero-eyebrow">Database · POST /api/players</p>
+    <h1 class="section-title" style="font-size:32px;margin-bottom:8px">Add Player</h1>
+    <p style="color:var(--text-2);font-size:14px">
+      Inserts a new document into the <code style="background:var(--accent-dim);color:var(--accent);padding:2px 6px;border-radius:4px">players</code> collection.
+      Ratings and tags are computed automatically from the stats you provide.
+    </p>
+  </div>
+
+  <form id="add-player-form" autocomplete="off">
+
+    <!-- ── Identity ──────────────────────────────────────────────────────── -->
+    <div class="stats-card" style="margin-bottom:20px">
+      <div class="stats-card-title">Identity</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label" for="name">Full Name <span style="color:var(--red)">*</span></label>
+          <input id="name" name="name" type="text" class="form-input" placeholder="e.g. Marcus Rashford" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="position">Position <span style="color:var(--red)">*</span></label>
+          <select id="position" name="position" class="filter-select" style="width:100%" required>
+            <option value="">Select position…</option>
+            <option value="Goalkeeper">Goalkeeper</option>
+            <option value="Defender">Defender</option>
+            <option value="Midfielder">Midfielder</option>
+            <option value="Forward">Forward</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="club">Club</label>
+          <input id="club" name="club" type="text" class="form-input" placeholder="e.g. Manchester United" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="nationality">Nationality</label>
+          <input id="nationality" name="nationality" type="text" class="form-input" placeholder="e.g. England" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="league">League</label>
+          <input id="league" name="league" type="text" class="form-input" value="Premier League" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="age">Age</label>
+          <input id="age" name="age" type="number" class="form-input" placeholder="e.g. 26" min="15" max="45" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="height_cm">Height (cm)</label>
+          <input id="height_cm" name="height_cm" type="number" class="form-input" placeholder="e.g. 180" min="150" max="210" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="foot">Preferred Foot</label>
+          <select id="foot" name="foot" class="filter-select" style="width:100%">
+            <option value="">Unknown</option>
+            <option value="Right">Right</option>
+            <option value="Left">Left</option>
+            <option value="Both">Both</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="jersey_number">Jersey Number</label>
+          <input id="jersey_number" name="jersey_number" type="number" class="form-input" placeholder="e.g. 10" min="1" max="99" />
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Common Stats ───────────────────────────────────────────────────── -->
+    <div class="stats-card" style="margin-bottom:20px">
+      <div class="stats-card-title">Season Stats · 2024/25</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+
+        <div class="form-group">
+          <label class="form-label" for="appearances">Appearances</label>
+          <input id="appearances" name="appearances" type="number" class="form-input" placeholder="e.g. 28" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="minutes_played">Minutes Played</label>
+          <input id="minutes_played" name="minutes_played" type="number" class="form-input" placeholder="e.g. 2340" min="0" />
+        </div>
+
+        <!-- Outfield goals/assists — hidden for GK -->
+        <div class="form-group" id="row-goals">
+          <label class="form-label" for="goals">Goals</label>
+          <input id="goals" name="goals" type="number" class="form-input" placeholder="e.g. 12" min="0" />
+        </div>
+
+        <div class="form-group" id="row-assists">
+          <label class="form-label" for="assists">Assists</label>
+          <input id="assists" name="assists" type="number" class="form-input" placeholder="e.g. 7" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="yellow_cards">Yellow Cards</label>
+          <input id="yellow_cards" name="yellow_cards" type="number" class="form-input" placeholder="e.g. 4" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="red_cards">Red Cards</label>
+          <input id="red_cards" name="red_cards" type="number" class="form-input" placeholder="e.g. 1" min="0" />
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Goalkeeper Stats ───────────────────────────────────────────────── -->
+    <div class="stats-card" id="section-gk" style="margin-bottom:20px;display:none">
+      <div class="stats-card-title">Goalkeeper Stats</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="form-group">
+          <label class="form-label" for="saves">Saves</label>
+          <input id="saves" name="saves" type="number" class="form-input" placeholder="e.g. 98" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="clean_sheets">Clean Sheets</label>
+          <input id="clean_sheets" name="clean_sheets" type="number" class="form-input" placeholder="e.g. 10" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="goals_conceded">Goals Conceded</label>
+          <input id="goals_conceded" name="goals_conceded" type="number" class="form-input" placeholder="e.g. 32" min="0" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Defender / Midfielder Stats ───────────────────────────────────── -->
+    <div class="stats-card" id="section-def" style="margin-bottom:20px;display:none">
+      <div class="stats-card-title">Defensive Stats</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="form-group">
+          <label class="form-label" for="tackles">Tackles</label>
+          <input id="tackles" name="tackles" type="number" class="form-input" placeholder="e.g. 55" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="interceptions">Interceptions</label>
+          <input id="interceptions" name="interceptions" type="number" class="form-input" placeholder="e.g. 40" min="0" />
+        </div>
+        <div class="form-group" id="row-clearances">
+          <label class="form-label" for="clearances">Clearances</label>
+          <input id="clearances" name="clearances" type="number" class="form-input" placeholder="e.g. 80" min="0" />
+        </div>
+        <div class="form-group" id="row-blocks">
+          <label class="form-label" for="blocks">Blocks</label>
+          <input id="blocks" name="blocks" type="number" class="form-input" placeholder="e.g. 20" min="0" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pass_accuracy_pct">Pass Accuracy %</label>
+          <input id="pass_accuracy_pct" name="pass_accuracy_pct" type="number" class="form-input" placeholder="e.g. 84" min="0" max="100" />
+        </div>
+        <div class="form-group" id="row-key-passes">
+          <label class="form-label" for="key_passes">Key Passes</label>
+          <input id="key_passes" name="key_passes" type="number" class="form-input" placeholder="e.g. 35" min="0" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Error / Submit ─────────────────────────────────────────────────── -->
+    <div id="form-error" class="form-error hidden"></div>
+
+    <button type="submit" class="btn-auth" id="submit-btn" style="margin-top:8px">
+      <span class="btn-auth-text">Add to Database</span>
+      <span class="btn-auth-spinner hidden"></span>
+    </button>
+
+  </form>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/add-player.js"></script>
+</body>
+</html>

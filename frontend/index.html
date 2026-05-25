@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xSoccer — Football Analytics</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="/">
+    <span class="brand-icon">⚡</span>
+    <span class="brand-text">xSoccer</span>
+  </a>
+  <div class="nav-links">
+    <a href="/"           class="nav-link active">Explore</a>
+    <a href="/compare"    class="nav-link">Compare</a>
+    <a href="/analytics"  class="nav-link">Analytics</a>
+    <a href="/add-player" class="nav-link">Add Player</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Multi-source football intelligence</p>
+    <h1 class="hero-title">
+      Discover the world's<br>
+      <span class="hero-accent">best players</span>
+    </h1>
+    <p class="hero-subtitle">
+      xG · xA · progressive carries · pressures — powered by three data sources
+      and MongoDB's flexible document model.
+    </p>
+
+    <div class="search-container">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          type="text"
+          id="hero-search"
+          class="search-input"
+          placeholder="Search players, clubs…"
+          autocomplete="off"
+        />
+        <div id="search-dropdown" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-cards" aria-hidden="true">
+    <div class="hero-card card-1"><span class="hc-val">36</span><span class="hc-lbl">Goals · Kane</span></div>
+    <div class="hero-card card-2"><span class="hc-val">25.3</span><span class="hc-lbl">xG · Haaland</span></div>
+    <div class="hero-card card-3"><span class="hc-val">220</span><span class="hc-lbl">Prog. Carries · Vini</span></div>
+  </div>
+</section>
+
+<!-- Filters -->
+<section class="filters-section">
+  <div class="filters-bar" id="filters-bar">
+    <select id="filter-position" class="filter-select"><option value="">All Positions</option></select>
+    <select id="filter-club"     class="filter-select"><option value="">All Clubs</option></select>
+    <select id="filter-sort"     class="filter-select">
+      <option value="ratings.overall">Overall Rating</option>
+      <option value="stats.goals">Goals</option>
+      <option value="advanced_stats.xG">xG</option>
+      <option value="market_value_m">Market Value</option>
+      <option value="stats.tackles">Tackles</option>
+    </select>
+    <button class="btn-reset" onclick="resetFilters()">Reset</button>
+  </div>
+</section>
+
+<!-- Player Grid -->
+<section class="players-section">
+  <div class="section-header">
+    <h2 class="section-title">Players</h2>
+    <span class="results-count" id="results-count"></span>
+  </div>
+  <div class="players-grid" id="players-grid"></div>
+  <div class="pagination" id="pagination"></div>
+</section>
+
+<!-- Suggestions -->
+<section class="suggestions-section">
+  <div class="section-header">
+    <h2 class="section-title">Suggested for you</h2>
+    <span class="suggestion-basis-label" id="suggestion-basis"></span>
+  </div>
+  <div class="suggestions-row" id="suggestions-row"></div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/search.js"></script>
+<script src="js/app.js"></script>
+<script src="js/watcher.js"></script>
+</body>
+</html>

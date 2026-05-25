@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xSoccer — Analytics</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="/">
+    <span class="brand-icon">⚡</span>
+    <span class="brand-text">xSoccer</span>
+  </a>
+  <div class="nav-links">
+    <a href="/"           class="nav-link">Explore</a>
+    <a href="/compare"    class="nav-link">Compare</a>
+    <a href="/analytics"  class="nav-link active">Analytics</a>
+    <a href="/add-player" class="nav-link">Add Player</a>
+  </div>
+</nav>
+
+<div class="stats-container">
+
+  <!-- KPI strip -->
+  <section class="stats-section stats-hero-section">
+    <div class="stats-page-header">
+      <div>
+        <p class="hero-eyebrow">MongoDB Aggregation Pipeline</p>
+        <h2 class="section-title" style="font-size:32px">Analytics Dashboard</h2>
+      </div>
+    </div>
+
+    <div class="season-selector-bar">
+      <span class="season-selector-label">Season</span>
+      <div class="tab-group" id="season-selector">
+        <div class="skeleton" style="width:320px;height:36px;border-radius:8px"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Season breakdown -->
+  <section class="stats-section">
+    <div class="section-header">
+      <h2 class="section-title">Season Breakdown</h2>
+    </div>
+    <div class="season-cards" id="season-cards"></div>
+  </section>
+
+  <!-- Top performers -->
+  <section class="stats-section">
+    <div class="section-header">
+      <h2 class="section-title">Top Performers <span class="season-ctx-badge"><span class="season-ctx">All Seasons</span></span></h2>
+    </div>
+    <div class="mini-lists-grid">
+      <div class="mini-list-card">
+        <div class="mini-list-title">Top Scorers</div>
+        <div class="mini-list" id="top-scorers-list"></div>
+      </div>
+      <div class="mini-list-card">
+        <div class="mini-list-title">Top Assists</div>
+        <div class="mini-list" id="top-assists-list"></div>
+      </div>
+      <div class="mini-list-card">
+        <div class="mini-list-title">Highest Rated</div>
+        <div class="mini-list" id="top-rated-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section class="stats-section">
+    <div class="section-header">
+      <h2 class="section-title">Leaderboards <span class="season-ctx-badge"><span class="season-ctx">All Seasons</span></span></h2>
+    </div>
+    <div class="lb-controls">
+      <div class="tab-group" id="lb-metric-tabs">
+        <button class="tab-btn active" data-value="goals">Goals</button>
+        <button class="tab-btn" data-value="assists">Assists</button>
+        <button class="tab-btn" data-value="xG">xG</button>
+        <button class="tab-btn" data-value="xA">xA</button>
+        <button class="tab-btn" data-value="tackles">Tackles</button>
+        <button class="tab-btn" data-value="rating">Rating</button>
+      </div>
+      <div class="tab-group" id="lb-group-tabs">
+        <button class="tab-btn active" data-value="player">Player</button>
+        <button class="tab-btn" data-value="club">Club</button>
+        <button class="tab-btn" data-value="league">League</button>
+        <button class="tab-btn" data-value="position">Position</button>
+      </div>
+    </div>
+    <div id="leaderboard-content"></div>
+  </section>
+
+  <!-- Distribution -->
+  <section class="stats-section">
+    <div class="section-header">
+      <h2 class="section-title">Player Distribution <span class="season-ctx-badge"><span class="season-ctx">All Seasons</span></span></h2>
+    </div>
+    <div class="tab-group" id="dist-tabs" style="margin-bottom:24px">
+      <button class="tab-btn active" data-value="rating">Rating</button>
+      <button class="tab-btn" data-value="goals">Goals</button>
+      <button class="tab-btn" data-value="xG">xG</button>
+    </div>
+    <div id="distribution-content"></div>
+  </section>
+
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/stats.js"></script>
+<script>initStats();</script>
+<script src="js/watcher.js"></script>
+</body>
+</html>
