@@ -1,1 +1,1 @@
-Download the necessary node modules in the terminal
+Download the dependencies using npm install in the terminal
